@@ -30,3 +30,5 @@ export PYTHONPATH="/path/to/src/brave/script${PYTHONPATH:+:$PYTHONPATH}"
 ```
 
 After Brave branding and GN preparation, run `autoninja -C out/ReleaseOfficial -j12 brave` from `src`. Existing output can be reused after recovering the WebAssembly target or applying the SDK guard.
+
+[Download and release validation](../../docs/RELEASE-1.100.58.md).

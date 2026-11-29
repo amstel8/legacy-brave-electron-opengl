@@ -1,0 +1,34 @@
+{
+  "archive": "brave-v1.100.58-macos12-x64-metal-opengl.tar.gz",
+  "bytes": 328365945,
+  "sha256": "59482257a0b371ec4583225593dfbff059bd50cdacd9eff50561c9903d28e56c",
+  "frameworkSha256": "f243b1374d7a5f523890fb88d10fd909eedc398c14030823943f8f6c44c92710",
+  "bundleVersion": "158.1.100.0",
+  "minimumOS": "12.0",
+  "braveVersion": "1.100.58",
+  "chromiumVersion": "158.0.8127.42",
+  "braveCommit": "bd6d26d1bced03c17a98baa86d2cd3425d543d1b",
+  "chromiumCommit": "52bdd21723d5db0c9ab11716d38feac74828cf84",
+  "build": {
+    "exit": 0,
+    "steps": 53862,
+    "duration": "12h18m48.77s"
+  },
+  "checks": {
+    "buildHostX86_64": "passed",
+    "minimumOS12": "passed",
+    "headlessLocalPage": "passed",
+    "archiveIntegrity": "passed",
+    "frameworkMatchesBuildHost": "passed",
+    "localBrowserAndGpuProcessStartup": "passed"
+  },
+  "pending": [
+    "Dedicated GPU/WebGL pixel readback",
+    "Automatic OpenGL 3.3/GLES2 on GeForce 320M",
+    "Fullscreen input",
+    "Avito partial-image loading",
+    "Performance",
+    "Media and conferencing",
+    "Extended stability"
+  ]
+}
