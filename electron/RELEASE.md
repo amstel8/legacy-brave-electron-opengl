@@ -1,23 +1,23 @@
-# Electron 45.4.1 for macOS 12 — Intel, Metal and OpenGL
+# Electron 45.5.0 for macOS 12 — Intel, Metal and OpenGL
 
-Electron **45.4.1**, Chromium **156.0.8078.100**, Node **24.22.3**. Minimum macOS 12.0, x86_64. Independent compatibility build, unsigned and not notarized.
+Electron **45.5.0**, Chromium **156.0.8078.109**, Node **24.22.3**. Minimum macOS 12.0, x86_64. Independent compatibility build, unsigned and not notarized.
 
 ## Download
 
-`electron-v45.4.1-macos12-darwin-x64.zip` — 125,161,715 bytes.
+`electron-v45.5.0-macos12-darwin-x64.zip` — 125,160,936 bytes.
 
-SHA-256: `d743a48f98215046a5fe6f36dd23dd5feee12ff0f97b85d25c35ed2b538d0231`. Matching checksum file attached.
+SHA-256: `c614df84523f341a648fb997fed435b88cf3757185cb20067ccc4dfc21a8f29d`. Matching checksum file attached.
 
 ## Build
 
-Updated from Electron 45.3.4 to upstream tag v45.4.1, commit `deaded07eebdfe9a3737884933b1acbe65971f64`. Chromium and Node versions are unchanged. Existing macOS 12, Metal and automatic OpenGL compatibility patches are retained. Official Release settings, Electron-pinned PGO and optimized ThinLTO. Build completed successfully on 2026-11-21.
+Electron v45.5.0 at `432a0b266147fa71bca3bbc1300746c9ace2340b`, Chromium at `f8ec2e9b4054b80e455132faba2ce1a3548be61b`. Built on November 26, 2026, with Official Release settings, Electron-pinned PGO and optimized ThinLTO. The existing macOS 12, Metal and automatic OpenGL compatibility patches are included.
 
 ## Validation of this exact ZIP
 
-On macOS 12.7.6 with Radeon RX 6800 XT, separate fresh profiles passed default Metal and explicit `--use-angle=gl` (OpenGL 4.1) checks. Both enabled hardware compositing/rasterization, returned WebGL1 pixels `[51,102,204,255]` with GL error 0, and recorded no child-process exit events during the short checks. Runtime versions, ZIP CRC, SHA-256 and Info.plist minimum OS 12.0 were verified.
+On macOS 12.7.6 with NVIDIA GeForce 320M, Electron opened a test window and automatically selected ANGLE OpenGL 3.3 with Skia Ganesh. Hardware compositing and rasterization were enabled. WebGL1 returned pixels `[51,102,204,255]` with GL error 0 and no child-process exits during the check. As expected, WebGL2 was unavailable on this GPU. ZIP integrity, SHA-256, runtime versions and bundle minimum OS 12.0 were verified.
 
-[Machine-readable evidence](validation/45.4.1.json). Automatic OpenGL 3.3/GLES2 on GeForce 320M remains pending for this exact ZIP. Extended media, conferencing, performance and stability checks remain pending. These tests did not change installed applications or user profiles.
+Metal and forced OpenGL checks on an AMD FirePro D300 Mac Pro timed out in an SSH session without a logged-in desktop user. Those checks are inconclusive for this ZIP. Extended stability and media use were not tested.
 
 ScreenCaptureKit system audio requires macOS 13. Automatic OpenGL selection detects absence of a Metal device; later Metal driver failures are not covered.
 
-[Source patches and build instructions](https://github.com/amstel8/legacy-brave-electron-opengl/tree/main/electron). Brave remains the repository's Latest release.
+[Source patches and build instructions](https://github.com/amstel8/legacy-brave-electron-opengl/tree/electron-v45.5.0-macos12-x64/electron) · [Validation results](https://github.com/amstel8/legacy-brave-electron-opengl/blob/electron-v45.5.0-macos12-x64/electron/validation/45.5.0.json)
