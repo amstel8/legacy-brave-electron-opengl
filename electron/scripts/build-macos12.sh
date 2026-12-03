@@ -5,7 +5,7 @@ RECIPE=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 : "${MACOS_SDK_PATH:?Set MACOS_SDK_PATH to the private prepared MacOSX15.5.sdk copy}"
 SRC="$ELECTRON_WORKSPACE/src"
 # Refuse an accidental rebuild of the previous Electron checkout.
-test "$(git -C "$SRC/electron" rev-parse HEAD)" = 432a0b266147fa71bca3bbc1300746c9ace2340b
+test "$(git -C "$SRC/electron" rev-parse HEAD)" = 9625a12dad58798ec40064167d6c9cd2d64e7e43
 apply_once() {
   local repo=$1 patch=$2
   if git -C "$repo" apply --reverse --check "$patch" 2>/dev/null; then return; fi

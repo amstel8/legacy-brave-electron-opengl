@@ -1,20 +1,20 @@
-# Electron 45.5.0 for macOS 12 (Intel)
+# Electron 45.6.0 for macOS 12 (Intel)
 
-Independent x86_64 compatibility build of Electron **v45.5.0**, Chromium **156.0.8078.109**, Node **24.22.3**, targeting macOS 12.0+. Upstream sources are downloaded separately; this repository contains the compatibility changes and build recipe.
+Independent x86_64 compatibility build of Electron **v45.6.0**, Chromium **156.0.8078.114**, Node **24.23.0**, targeting macOS 12.0+. Upstream sources are downloaded separately; this repository contains the compatibility changes and build recipe.
 
 ## Download
 
-[Electron 45.5.0 macOS 12 x64 release](https://github.com/amstel8/legacy-brave-electron-opengl/releases/tag/electron-v45.5.0-macos12-x64)
+[Electron 45.6.0 macOS 12 x64 release](https://github.com/amstel8/legacy-brave-electron-opengl/releases/tag/electron-v45.6.0-macos12-x64)
 
-Archive: `electron-v45.5.0-macos12-darwin-x64.zip`. See the release assets for its SHA-256 file and [release notes](RELEASE.md) for validation results.
+Archive: `electron-v45.6.0-macos12-darwin-x64.zip`. See the release assets for its SHA-256 file and [release notes](RELEASE.md) for download details.
 
 ## Pinned sources
 
 | Component | Version | Upstream commit |
 | --- | --- | --- |
-| Electron | v45.5.0 | `432a0b266147fa71bca3bbc1300746c9ace2340b` |
-| Chromium | 156.0.8078.109 | `f8ec2e9b4054b80e455132faba2ce1a3548be61b` |
-| Embedded Node | 24.22.3 | Pinned by Electron DEPS |
+| Electron | v45.6.0 | `9625a12dad58798ec40064167d6c9cd2d64e7e43` |
+| Chromium | 156.0.8078.114 | `ea19f9737303a76e07b53c6a1eec43355aca3b1d` |
+| Embedded Node | 24.23.0 | Pinned by Electron DEPS |
 
 ## Rendering
 
@@ -28,12 +28,12 @@ Chromium 156 removed macOS hardware-GL mode and the IOSurface texture-target cap
 
 The successful host used macOS 12, Xcode 14.2 tools, a private prepared SDK 15.5 copy, depot_tools and Node 24.21.0. Electron uses its own Chromium workspace, separate from Brave.
 
-1. Create a gclient workspace with an unmanaged `src/electron` solution pointing to `https://github.com/electron/electron.git`, `deps_file: DEPS`, and `target_os = ["mac"]`. Fetch and check out Electron v45.5.0 explicitly. Sync without hooks using the exact Electron and Chromium commits in the table, for example:
+1. Create a gclient workspace with an unmanaged `src/electron` solution pointing to `https://github.com/electron/electron.git`, `deps_file: DEPS`, and `target_os = ["mac"]`. Fetch and check out Electron v45.6.0 explicitly. Sync without hooks using the exact Electron and Chromium commits in the table, for example:
 
    ```sh
    gclient sync --nohooks --force --reset --no-history --jobs=8 \
-     --revision src/electron@432a0b266147fa71bca3bbc1300746c9ace2340b \
-     --revision src@f8ec2e9b4054b80e455132faba2ce1a3548be61b
+     --revision src/electron@9625a12dad58798ec40064167d6c9cd2d64e7e43 \
+     --revision src@ea19f9737303a76e07b53c6a1eec43355aca3b1d
    ```
 
    Back up existing work before reset. When reusing an older dependency tree, move conflicting obsolete dependency directories aside instead of deleting unrelated files. For large shared Git caches, `git -c core.alternateRefsCommand=true` avoids scanning every alternate-cache ref; the sync host used the equivalent scoped Git environment configuration.
@@ -53,10 +53,6 @@ The GN configuration is Official Release, PGO phase 2 with Electron's own hash-p
 - `sdk-shims/` and `scripts/prepare-sdk.py`: private SDK preparation.
 
 See [45.0.0 compatibility patch review](../docs/ELECTRON-45.0.0-PATCH-REVIEW.md). The [previous 45.0.0 release](https://github.com/amstel8/legacy-brave-electron-opengl/releases/tag/electron-v45.0.0-macos12-x64), its [archived release notes](../docs/ELECTRON-45.0.0-RELEASE.md), and the [previous 44.9.0 release](https://github.com/amstel8/legacy-brave-electron-opengl/releases/tag/electron-v44.9.0-macos12-x64) and its [archived notes](../docs/ELECTRON-44.9.0.md) remain available.
-
-## Validation
-
-This ZIP passed the macOS 12.7.6 GUI and WebGL1 check on NVIDIA GeForce 320M with automatic ANGLE OpenGL 3.3, Skia Ganesh, and hardware compositing and rasterization. Metal and forced OpenGL checks on FirePro D300 were inconclusive in an SSH session without a desktop login. See [release notes](RELEASE.md) and [evidence](validation/45.5.0.json).
 
 ## Limits
 
