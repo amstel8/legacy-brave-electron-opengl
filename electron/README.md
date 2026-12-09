@@ -1,19 +1,19 @@
-# Electron 45.6.0 for macOS 12 (Intel)
+# Electron 45.6.1 for macOS 12 (Intel)
 
-Independent x86_64 compatibility build of Electron **v45.6.0**, Chromium **156.0.8078.114**, Node **24.23.0**, targeting macOS 12.0+. Upstream sources are downloaded separately; this repository contains the compatibility changes and build recipe.
+Independent x86_64 compatibility build of Electron **v45.6.1**, Chromium **156.0.8078.129**, Node **24.23.0**, targeting macOS 12.0+. Upstream sources are downloaded separately; this repository contains the compatibility changes and build recipe.
 
 ## Download
 
-[Electron 45.6.0 macOS 12 x64 release](https://github.com/amstel8/legacy-brave-electron-opengl/releases/tag/electron-v45.6.0-macos12-x64)
+[Electron 45.6.1 macOS 12 x64 release](https://github.com/amstel8/legacy-brave-electron-opengl/releases/tag/electron-v45.6.1-macos12-x64)
 
-Archive: `electron-v45.6.0-macos12-darwin-x64.zip`. See the release assets for its SHA-256 file and [release notes](RELEASE.md) for download details.
+Archive: `electron-v45.6.1-macos12-darwin-x64.zip`. See the release assets for its SHA-256 file and [release notes](RELEASE.md) for download details.
 
 ## Pinned sources
 
 | Component | Version | Upstream commit |
 | --- | --- | --- |
-| Electron | v45.6.0 | `9625a12dad58798ec40064167d6c9cd2d64e7e43` |
-| Chromium | 156.0.8078.114 | `ea19f9737303a76e07b53c6a1eec43355aca3b1d` |
+| Electron | v45.6.1 | `5be310e6f2e0fe786f6496fb7cfbf113f99c8139` |
+| Chromium | 156.0.8078.129 | `1a2e4e6fe632976b81792a677a258fff32de7c05` |
 | Embedded Node | 24.23.0 | Pinned by Electron DEPS |
 
 ## Rendering
@@ -28,12 +28,12 @@ Chromium 156 removed macOS hardware-GL mode and the IOSurface texture-target cap
 
 The successful host used macOS 12, Xcode 14.2 tools, a private prepared SDK 15.5 copy, depot_tools and Node 24.21.0. Electron uses its own Chromium workspace, separate from Brave.
 
-1. Create a gclient workspace with an unmanaged `src/electron` solution pointing to `https://github.com/electron/electron.git`, `deps_file: DEPS`, and `target_os = ["mac"]`. Fetch and check out Electron v45.6.0 explicitly. Sync without hooks using the exact Electron and Chromium commits in the table, for example:
+1. Create a gclient workspace with an unmanaged `src/electron` solution pointing to `https://github.com/electron/electron.git`, `deps_file: DEPS`, and `target_os = ["mac"]`. Fetch and check out Electron v45.6.1 explicitly. Sync without hooks using the exact Electron and Chromium commits in the table, for example:
 
    ```sh
    gclient sync --nohooks --force --reset --no-history --jobs=8 \
-     --revision src/electron@9625a12dad58798ec40064167d6c9cd2d64e7e43 \
-     --revision src@ea19f9737303a76e07b53c6a1eec43355aca3b1d
+     --revision src/electron@5be310e6f2e0fe786f6496fb7cfbf113f99c8139 \
+     --revision src@1a2e4e6fe632976b81792a677a258fff32de7c05
    ```
 
    Back up existing work before reset. When reusing an older dependency tree, move conflicting obsolete dependency directories aside instead of deleting unrelated files. For large shared Git caches, `git -c core.alternateRefsCommand=true` avoids scanning every alternate-cache ref; the sync host used the equivalent scoped Git environment configuration.

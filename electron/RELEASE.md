@@ -1,11 +1,11 @@
-# Electron 45.6.0 for macOS 12 — Intel, Metal and OpenGL
+# Electron 45.6.1 for macOS 12 — Intel, Metal and OpenGL
 
-Electron **45.6.0**, Chromium **156.0.8078.114**, Node **24.23.0**. Intel x86_64, minimum macOS **12.0**.
+Electron **45.6.1**, Chromium **156.0.8078.129**, Node **24.23.0**. Intel x86_64, minimum macOS **12.0**.
 
 ## Download
 
-- `electron-v45.6.0-macos12-darwin-x64.zip` — 125,320,499 bytes.
-- SHA-256: `2ba1aeb6a66533870934391e080dd51e6466072d48931e83365009be179a4e1d`.
+- `electron-v45.6.1-macos12-darwin-x64.zip` — 125,362,595 bytes.
+- SHA-256: `1c05ebbd44db00358e74c64e4ee0e3d2806e742baaf8d6c76a73252e4bf43b59`.
 - A matching `.sha256` file is attached.
 
 ## Build and compatibility

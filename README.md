@@ -1,6 +1,6 @@
 # Legacy Brave, Electron and OpenGL for macOS 12
 
-Independent Brave **1.100.58 / Chromium 158.0.8127.42** and Electron **45.6.0** builds for Intel Macs on macOS 12. Release assets contain binaries; this repository contains the compatibility patches, SDK declarations and build instructions. Full Chromium/Brave/Electron sources are fetched from their pinned upstream revisions.
+Independent Brave **1.100.58 / Chromium 158.0.8127.42** and Electron **45.6.1** builds for Intel Macs on macOS 12. Release assets contain binaries; this repository contains the compatibility patches, SDK declarations and build instructions. Full Chromium/Brave/Electron sources are fetched from their pinned upstream revisions.
 
 Website: [Stay on Monterey](https://stayonmonterey.fyi/).
 
@@ -16,7 +16,7 @@ Build-host architecture, minimum OS and isolated headless page checks passed. Th
 
 ## Electron
 
-[**Electron 45.6.0 / Chromium 156, macOS 12 x64**](https://github.com/amstel8/legacy-brave-electron-opengl/releases/tag/electron-v45.6.0-macos12-x64) includes Chromium 156.0.8078.114 and Node 24.23.0, with Metal and automatic OpenGL selection on non-Metal Macs. See [build instructions](electron/) and [release notes](electron/RELEASE.md).
+[**Electron 45.6.1 / Chromium 156, macOS 12 x64**](https://github.com/amstel8/legacy-brave-electron-opengl/releases/tag/electron-v45.6.1-macos12-x64) includes Chromium 156.0.8078.129 and Node 24.23.0, with Metal and automatic OpenGL selection on non-Metal Macs. See [build instructions](electron/) and [release notes](electron/RELEASE.md).
 
 ## Earlier Brave releases
 
