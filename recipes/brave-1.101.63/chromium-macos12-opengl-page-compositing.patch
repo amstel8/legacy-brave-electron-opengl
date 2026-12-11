@@ -1,0 +1,64 @@
+diff --git a/components/viz/service/BUILD.gn b/components/viz/service/BUILD.gn
+index 9f7515d..2b6c550 100644
+--- a/components/viz/service/BUILD.gn
++++ b/components/viz/service/BUILD.gn
+@@ -385,6 +385,7 @@ viz_component("service") {
+     deps += [ "//ui/accelerated_widget_mac" ]
+     frameworks = [ "IOSurface.framework" ]
+     if (is_mac) {
++      deps += [ "//ui/gl" ]
+       sources += [
+         "frame_sinks/external_begin_frame_source_mac.cc",
+         "frame_sinks/external_begin_frame_source_mac.h",
+diff --git a/components/viz/service/display/DEPS b/components/viz/service/display/DEPS
+index f17a321..238d151 100644
+--- a/components/viz/service/display/DEPS
++++ b/components/viz/service/display/DEPS
+@@ -58,6 +58,9 @@ include_rules = [
+ ]
+ 
+ specific_include_rules = {
++  "overlay_processor_mac\\.cc": [
++    "+ui/gl/gl_implementation.h",
++  ],
+   # TODO(b/233667677): remove the overlay_processor_ozone.cc dependency on
+   # ui/gl/gl_switches.h when the GL path can distinguish between BT.601 and
+   # BT.709 YUV resources.
+diff --git a/components/viz/service/display/overlay_processor_mac.cc b/components/viz/service/display/overlay_processor_mac.cc
+index ef06b5f..ee2a0c9 100644
+--- a/components/viz/service/display/overlay_processor_mac.cc
++++ b/components/viz/service/display/overlay_processor_mac.cc
+@@ -14,6 +14,10 @@
+ #include "components/viz/service/display/output_surface.h"
+ #include "ui/gfx/geometry/rect_conversions.h"
+ 
++#if BUILDFLAG(IS_MAC)
++#include "ui/gl/gl_implementation.h"
++#endif
++
+ namespace viz {
+ 
+ OverlayProcessorMac::OverlayProcessorMac()
+@@ -56,9 +60,19 @@ void OverlayProcessorMac::ProcessForOverlays(
+ 
+   // First, try to use ProcessForCALayerOverlays to replace all DrawQuads in
+   // |render_pass->quad_list| with CALayerOverlays in |candidates|.
+-  bool success = ca_layer_overlay_processor_->ProcessForCALayerOverlays(
+-      render_pass, resource_provider, gfx::RectF(render_pass->output_rect),
+-      candidates);
++  bool allow_full_layer_promotion = true;
++#if BUILDFLAG(IS_MAC)
++  // Keep page blending in the primary surface on legacy CGL. Separate
++  // CoreAnimation layers can present out of step with OpenGL content.
++  // The fallback still presents forced underlays and the primary plane.
++  allow_full_layer_promotion =
++      gl::GetANGLEImplementation() != gl::ANGLEImplementation::kOpenGL;
++#endif
++  const bool success =
++      allow_full_layer_promotion &&
++      ca_layer_overlay_processor_->ProcessForCALayerOverlays(
++          render_pass, resource_provider, gfx::RectF(render_pass->output_rect),
++          candidates);
+   if (success) {
+     // Set |ca_overlay_damage_rect_| to be everything, so that the next
+     // composite that we draw to the output surface will do a full re-draw.
