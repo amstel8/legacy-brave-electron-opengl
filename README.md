@@ -1,5 +1,16 @@
 # Legacy Brave, Electron and OpenGL for macOS 12
 
+> [!IMPORTANT]
+> Brave, Electron, and Node.js builds now have separate repositories under [Legacy macOS 12 Builds](https://github.com/legacy-macos12-builds). Find downloads and build instructions there.
+>
+> | Project | Repository | Downloads |
+> | --- | --- | --- |
+> | Brave | [brave](https://github.com/legacy-macos12-builds/brave) | [Brave releases](https://github.com/legacy-macos12-builds/brave/releases) |
+> | Electron | [electron](https://github.com/legacy-macos12-builds/electron) | [Electron releases](https://github.com/legacy-macos12-builds/electron/releases) |
+> | Node.js | [node](https://github.com/legacy-macos12-builds/node) | [Node.js releases](https://github.com/legacy-macos12-builds/node/releases) |
+>
+> Existing releases and download links in this repository remain available.
+
 Independent Brave **1.101.63 / Chromium 159.0.8154.59**, Electron **45.6.1**, and Node.js **26.13.1** builds for Intel Macs on macOS 12. Release assets contain binaries; this repository contains the compatibility patches, SDK declarations and build instructions. Full Chromium/Brave/Electron sources are fetched from their pinned upstream revisions.
 
 Website: [Stay on Monterey](https://stayonmonterey.fyi/).
